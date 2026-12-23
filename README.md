@@ -21,6 +21,13 @@ The pipeline is built using [Nextflow](https://www.nextflow.io), a workflow tool
 
 On release, automated continuous integration tests run the pipeline on a [full-sized dataset](https://github.com/nf-core/test-datasets/tree/nanoseq#full-sized-test-data) obtained from the [Singapore Nanopore Expression Consortium](https://github.com/GoekeLab/sg-nex-data) on the AWS cloud infrastructure. This ensures that the pipeline runs on AWS, has sensible resource allocation defaults set to run on real-world datasets, and permits the persistent storage of results to benchmark between pipeline releases and other analysis sources. The results obtained from the full-sized test can be viewed on the [nf-core website](https://nf-co.re/nanoseq/results).
 
+## Repository contents
+
+This repository hosts two Nanopore sequencing workflows:
+
+- **nf-core/nanoseq (Nextflow)** — root directory (`main.nf`, `workflows/`, `modules/`), for demultiplexing, QC, alignment and downstream DNA/RNA analysis. See the rest of this README.
+- **nanoseq.smk (Snakemake Direct RNA-seq)** — `snakemake/` subdirectory, a Direct RNA-seq workflow built from bioskills modules (no ORF prediction). See [snakemake/README.md](snakemake/README.md) for usage.
+
 ## Pipeline Summary
 
 1. Demultiplexing ([`qcat`](https://github.com/nanoporetech/qcat); _optional_)
